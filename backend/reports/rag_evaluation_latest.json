@@ -1,0 +1,2001 @@
+{
+  "evaluation_id": "766b4182-669b-47c2-bc98-30b1d14d0f38",
+  "created_at": "2026-07-17T01:17:05.926779+00:00",
+  "mode": "retrieval_only",
+  "top_k": 3,
+  "total_queries": 62,
+  "top_1_correct": 58,
+  "top_3_correct": 61,
+  "top_1_accuracy": 0.9355,
+  "top_3_accuracy": 0.9839,
+  "module_top_3_accuracy": 0.9839,
+  "average_retrieval_time_ms": 8.218,
+  "failed_queries": 0,
+  "results_saved": true,
+  "per_query_results": [
+    {
+      "query_id": "Q001",
+      "query": "What should I do if the received quantity is less than the expected ASN quantity?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        7,
+        3,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-17",
+        "receiving_standard_operating_procedure.pdf-6",
+        "receiving_standard_operating_procedure.pdf-30"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 101.989,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q002",
+      "query": "How do I handle damaged goods during receiving?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        6,
+        1,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-14",
+        "receiving_standard_operating_procedure.pdf-0",
+        "receiving_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 9.83,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q003",
+      "query": "When should a receiving exception be created?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        12,
+        7,
+        5
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-32",
+        "receiving_standard_operating_procedure.pdf-17",
+        "receiving_standard_operating_procedure.pdf-12"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 8.716,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q004",
+      "query": "What are the steps to confirm a supplier shipment in the WMS?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        3,
+        5,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-5",
+        "receiving_standard_operating_procedure.pdf-11",
+        "receiving_standard_operating_procedure.pdf-18"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 8.044,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q005",
+      "query": "What should the operator do if the supplier label cannot be scanned?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "exception_handling",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        8,
+        3,
+        4
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-20",
+        "warehouse_exception_handling_guide.pdf-4",
+        "receiving_standard_operating_procedure.pdf-9"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 8.24,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q006",
+      "query": "How is putaway triggered after receiving confirmation?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "picking_packing",
+        "returns"
+      ],
+      "retrieved_pages": [
+        9,
+        1,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-23",
+        "picking_and_packing_standard_operating_procedure.pdf-1",
+        "returns_management_standard_operating_procedure.pdf-1"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 8.101,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q007",
+      "query": "What information must be captured for a damaged receiving record?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        6,
+        11,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-14",
+        "receiving_standard_operating_procedure.pdf-29",
+        "receiving_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.723,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q008",
+      "query": "Can a receiver confirm an ASN when the item code does not match?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        3,
+        2,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-5",
+        "receiving_standard_operating_procedure.pdf-3",
+        "receiving_standard_operating_procedure.pdf-30"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.502,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q009",
+      "query": "How should over-received quantity be handled?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        3,
+        5,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-7",
+        "receiving_standard_operating_procedure.pdf-13",
+        "receiving_standard_operating_procedure.pdf-19"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.294,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q010",
+      "query": "What are the receiving status stages in the WMS?",
+      "expected_document": "receiving_standard_operating_procedure.pdf",
+      "expected_module": "receiving",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "receiving",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        10,
+        2,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-26",
+        "receiving_standard_operating_procedure.pdf-2",
+        "receiving_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.345,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q011",
+      "query": "What is the difference between available quantity and reserved quantity?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        3,
+        4,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-5",
+        "inventory_control_standard_operating_procedure.pdf-8",
+        "inventory_control_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 12.301,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q012",
+      "query": "When should a stock adjustment be performed?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        7,
+        3,
+        5
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-17",
+        "inventory_control_standard_operating_procedure.pdf-5",
+        "inventory_control_standard_operating_procedure.pdf-11"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 10.386,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q013",
+      "query": "How does FIFO differ from FEFO in inventory control?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        6,
+        1,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-14",
+        "inventory_control_standard_operating_procedure.pdf-0",
+        "inventory_control_standard_operating_procedure.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.434,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q014",
+      "query": "What should happen when inventory falls below the reorder point?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        10,
+        9,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-26",
+        "inventory_control_standard_operating_procedure.pdf-23",
+        "inventory_control_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.604,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q015",
+      "query": "How should blocked inventory be handled?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "exception_handling",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        3,
+        6,
+        12
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-5",
+        "warehouse_exception_handling_guide.pdf-10",
+        "inventory_control_standard_operating_procedure.pdf-32"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.78,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q016",
+      "query": "What is the cycle counting process?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        8,
+        3,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-20",
+        "inventory_control_standard_operating_procedure.pdf-6",
+        "inventory_control_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.231,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q017",
+      "query": "How do we prevent negative stock during order allocation?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        1,
+        3,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-0",
+        "inventory_control_standard_operating_procedure.pdf-7",
+        "inventory_control_standard_operating_procedure.pdf-19"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.835,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q018",
+      "query": "What should be checked before moving inventory to a new location?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        5,
+        13,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-11",
+        "inventory_control_standard_operating_procedure.pdf-35",
+        "inventory_control_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.134,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q019",
+      "query": "When is inventory considered at high stockout risk?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        9,
+        1,
+        10
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-23",
+        "inventory_control_standard_operating_procedure.pdf-0",
+        "inventory_control_standard_operating_procedure.pdf-26"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.735,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q020",
+      "query": "What information is required for an inventory movement audit trail?",
+      "expected_document": "inventory_control_standard_operating_procedure.pdf",
+      "expected_module": "inventory",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_exception_handling_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "wms_overview",
+        "exception_handling"
+      ],
+      "retrieved_pages": [
+        13,
+        4,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-35",
+        "warehouse_management_system_overview_guide.pdf-7",
+        "warehouse_exception_handling_guide.pdf-20"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.636,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q021",
+      "query": "What should I do if the item is not found in the assigned pick location?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        9,
+        2,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-23",
+        "picking_and_packing_standard_operating_procedure.pdf-3",
+        "picking_and_packing_standard_operating_procedure.pdf-30"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.966,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q022",
+      "query": "How should short-pick exceptions be handled?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        8,
+        1,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-20",
+        "picking_and_packing_standard_operating_procedure.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-18"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.793,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q023",
+      "query": "What is the correct order status flow during picking and packing?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        2,
+        1,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-2",
+        "picking_and_packing_standard_operating_procedure.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-30"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.32,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q024",
+      "query": "When can an order be marked as packed?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "packing",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        10,
+        1,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-26",
+        "picking_and_packing_standard_operating_procedure.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.953,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q025",
+      "query": "What is batch picking and when is it used?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        5,
+        1,
+        4
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-11",
+        "picking_and_packing_standard_operating_procedure.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-8"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.142,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q026",
+      "query": "How does zone picking work?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        6,
+        1,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-14",
+        "picking_and_packing_standard_operating_procedure.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.165,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q027",
+      "query": "What should the picker do if the barcode scan returns a different SKU?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "picking",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        7,
+        2,
+        6
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-17",
+        "picking_and_packing_standard_operating_procedure.pdf-3",
+        "picking_and_packing_standard_operating_procedure.pdf-15"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.677,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q028",
+      "query": "What details should be verified before packing confirmation?",
+      "expected_document": "picking_and_packing_standard_operating_procedure.pdf",
+      "expected_module": "packing",
+      "retrieved_documents": [
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "picking_packing",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        10,
+        7,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "picking_and_packing_standard_operating_procedure.pdf-26",
+        "picking_and_packing_standard_operating_procedure.pdf-17",
+        "picking_and_packing_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.367,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q029",
+      "query": "When can a shipment be confirmed for dispatch?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        7,
+        3,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-17",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-5",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 8.872,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q030",
+      "query": "What should I do if a shipment is delayed?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        8,
+        1,
+        4
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-20",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-0",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-10"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.818,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q031",
+      "query": "What are the shipment status stages?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        9,
+        2,
+        4
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-23",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-4",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-10"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.047,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q032",
+      "query": "What information is required before assigning a carrier?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        4,
+        6,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-8",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-14",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-17"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.44,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q033",
+      "query": "How is a tracking number updated in the WMS?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        5,
+        7,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-11",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-17",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-0"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.389,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q034",
+      "query": "What should be checked before loading outbound shipments?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        12,
+        6,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-32",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-14",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-17"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.928,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q035",
+      "query": "Can a shipment be dispatched before packing is complete?",
+      "expected_document": "shipping_and_dispatch_standard_operating_procedure.pdf",
+      "expected_module": "shipping",
+      "retrieved_documents": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf",
+        "shipping_and_dispatch_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "shipping",
+        "shipping",
+        "shipping"
+      ],
+      "retrieved_pages": [
+        7,
+        1,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "shipping_and_dispatch_standard_operating_procedure.pdf-17",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-0",
+        "shipping_and_dispatch_standard_operating_procedure.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.394,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q036",
+      "query": "How should returned items be inspected?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        5,
+        2,
+        10
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-11",
+        "returns_management_standard_operating_procedure.pdf-4",
+        "returns_management_standard_operating_procedure.pdf-28"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.602,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q037",
+      "query": "When can a returned item be restocked?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        6,
+        1,
+        10
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-14",
+        "returns_management_standard_operating_procedure.pdf-0",
+        "returns_management_standard_operating_procedure.pdf-28"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.327,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q038",
+      "query": "How should damaged returned items be handled?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        7,
+        7,
+        10
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-17",
+        "returns_management_standard_operating_procedure.pdf-19",
+        "returns_management_standard_operating_procedure.pdf-28"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.282,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q039",
+      "query": "What is the return authorization validation process?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        3,
+        1,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-5",
+        "returns_management_standard_operating_procedure.pdf-0",
+        "returns_management_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.541,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q040",
+      "query": "When should returned inventory be sent for disposal?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        8,
+        1,
+        9
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-20",
+        "returns_management_standard_operating_procedure.pdf-0",
+        "returns_management_standard_operating_procedure.pdf-23"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.067,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q041",
+      "query": "How does returns processing update inventory?",
+      "expected_document": "returns_management_standard_operating_procedure.pdf",
+      "expected_module": "returns",
+      "retrieved_documents": [
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf",
+        "returns_management_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "returns",
+        "returns",
+        "returns"
+      ],
+      "retrieved_pages": [
+        9,
+        1,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "returns_management_standard_operating_procedure.pdf-23",
+        "returns_management_standard_operating_procedure.pdf-0",
+        "returns_management_standard_operating_procedure.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.319,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q042",
+      "query": "What should I do when barcode scanning fails during picking?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "receiving_standard_operating_procedure.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "receiving",
+        "exception_handling",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        8,
+        3,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "receiving_standard_operating_procedure.pdf-20",
+        "warehouse_exception_handling_guide.pdf-4",
+        "picking_and_packing_standard_operating_procedure.pdf-17"
+      ],
+      "top_1_match": false,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.57,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q043",
+      "query": "How should location mismatch be resolved?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "warehouse_exception_handling_guide.pdf",
+        "receiving_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "exception_handling",
+        "receiving",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        4,
+        7,
+        5
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_exception_handling_guide.pdf-6",
+        "receiving_standard_operating_procedure.pdf-17",
+        "inventory_control_standard_operating_procedure.pdf-11"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.475,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q044",
+      "query": "When should an issue be escalated to a supervisor?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "receiving_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "exception_handling",
+        "receiving"
+      ],
+      "retrieved_pages": [
+        15,
+        10,
+        12
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-41",
+        "warehouse_exception_handling_guide.pdf-18",
+        "receiving_standard_operating_procedure.pdf-32"
+      ],
+      "top_1_match": false,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.03,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q045",
+      "query": "What should users do during WMS downtime?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "warehouse_exception_handling_guide.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "exception_handling",
+        "inventory",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        9,
+        1,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_exception_handling_guide.pdf-16",
+        "inventory_control_standard_operating_procedure.pdf-1",
+        "picking_and_packing_standard_operating_procedure.pdf-1"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.218,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q046",
+      "query": "How should duplicate scans be handled?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "warehouse_exception_handling_guide.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "exception_handling",
+        "exception_handling",
+        "wms_overview"
+      ],
+      "retrieved_pages": [
+        8,
+        3,
+        7
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_exception_handling_guide.pdf-14",
+        "warehouse_exception_handling_guide.pdf-4",
+        "warehouse_management_system_overview_guide.pdf-13"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.341,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q047",
+      "query": "What should be recorded for an operational exception?",
+      "expected_document": "warehouse_exception_handling_guide.pdf",
+      "expected_module": "exception_handling",
+      "retrieved_documents": [
+        "warehouse_exception_handling_guide.pdf",
+        "warehouse_exception_handling_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "exception_handling",
+        "exception_handling",
+        "wms_overview"
+      ],
+      "retrieved_pages": [
+        11,
+        2,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_exception_handling_guide.pdf-20",
+        "warehouse_exception_handling_guide.pdf-2",
+        "warehouse_management_system_overview_guide.pdf-21"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.954,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q048",
+      "query": "How are warehouse tasks assigned to workers?",
+      "expected_document": "labor_management_and_task_assignment_sop.pdf",
+      "expected_module": "labor",
+      "retrieved_documents": [
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "labor",
+        "labor",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        4,
+        2,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "labor_management_and_task_assignment_sop.pdf-8",
+        "labor_management_and_task_assignment_sop.pdf-2",
+        "picking_and_packing_standard_operating_procedure.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.857,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q049",
+      "query": "What happens when high-priority tasks are pending?",
+      "expected_document": "labor_management_and_task_assignment_sop.pdf",
+      "expected_module": "labor",
+      "retrieved_documents": [
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf"
+      ],
+      "retrieved_modules": [
+        "labor",
+        "labor",
+        "labor"
+      ],
+      "retrieved_pages": [
+        2,
+        5,
+        8
+      ],
+      "retrieved_chunk_ids": [
+        "labor_management_and_task_assignment_sop.pdf-4",
+        "labor_management_and_task_assignment_sop.pdf-13",
+        "labor_management_and_task_assignment_sop.pdf-22"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.298,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q050",
+      "query": "How is labor utilization tracked?",
+      "expected_document": "labor_management_and_task_assignment_sop.pdf",
+      "expected_module": "labor",
+      "retrieved_documents": [
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf"
+      ],
+      "retrieved_modules": [
+        "labor",
+        "labor",
+        "labor"
+      ],
+      "retrieved_pages": [
+        6,
+        2,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "labor_management_and_task_assignment_sop.pdf-14",
+        "labor_management_and_task_assignment_sop.pdf-2",
+        "labor_management_and_task_assignment_sop.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.864,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q051",
+      "query": "What should happen during shift handover?",
+      "expected_document": "labor_management_and_task_assignment_sop.pdf",
+      "expected_module": "labor",
+      "retrieved_documents": [
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf"
+      ],
+      "retrieved_modules": [
+        "labor",
+        "labor",
+        "labor"
+      ],
+      "retrieved_pages": [
+        7,
+        1,
+        2
+      ],
+      "retrieved_chunk_ids": [
+        "labor_management_and_task_assignment_sop.pdf-17",
+        "labor_management_and_task_assignment_sop.pdf-0",
+        "labor_management_and_task_assignment_sop.pdf-2"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.659,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q052",
+      "query": "Can a worker be assigned multiple urgent tasks at the same time?",
+      "expected_document": "labor_management_and_task_assignment_sop.pdf",
+      "expected_module": "labor",
+      "retrieved_documents": [
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf",
+        "labor_management_and_task_assignment_sop.pdf"
+      ],
+      "retrieved_modules": [
+        "labor",
+        "labor",
+        "labor"
+      ],
+      "retrieved_pages": [
+        5,
+        4,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "labor_management_and_task_assignment_sop.pdf-11",
+        "labor_management_and_task_assignment_sop.pdf-8",
+        "labor_management_and_task_assignment_sop.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.306,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q053",
+      "query": "Who can upload warehouse SOP documents?",
+      "expected_document": "wms_security_and_role_access_guide.pdf",
+      "expected_module": "security",
+      "retrieved_documents": [
+        "wms_security_and_role_access_guide.pdf",
+        "wms_security_and_role_access_guide.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "security",
+        "security",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        5,
+        1,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "wms_security_and_role_access_guide.pdf-8",
+        "wms_security_and_role_access_guide.pdf-0",
+        "picking_and_packing_standard_operating_procedure.pdf-1"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.893,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q054",
+      "query": "Who can view replenishment suggestions?",
+      "expected_document": "wms_security_and_role_access_guide.pdf",
+      "expected_module": "security",
+      "retrieved_documents": [
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "inventory",
+        "inventory",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        2,
+        5,
+        8
+      ],
+      "retrieved_chunk_ids": [
+        "inventory_control_standard_operating_procedure.pdf-4",
+        "inventory_control_standard_operating_procedure.pdf-13",
+        "inventory_control_standard_operating_procedure.pdf-22"
+      ],
+      "top_1_match": false,
+      "top_3_match": false,
+      "module_top_3_match": false,
+      "retrieval_time_ms": 5.452,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q055",
+      "query": "Why cannot warehouse operators access admin screens?",
+      "expected_document": "wms_security_and_role_access_guide.pdf",
+      "expected_module": "security",
+      "retrieved_documents": [
+        "wms_security_and_role_access_guide.pdf",
+        "wms_security_and_role_access_guide.pdf",
+        "wms_security_and_role_access_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "security",
+        "security",
+        "security"
+      ],
+      "retrieved_pages": [
+        2,
+        3,
+        4
+      ],
+      "retrieved_chunk_ids": [
+        "wms_security_and_role_access_guide.pdf-2",
+        "wms_security_and_role_access_guide.pdf-4",
+        "wms_security_and_role_access_guide.pdf-7"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.744,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q056",
+      "query": "What actions should be captured in audit logs?",
+      "expected_document": "wms_security_and_role_access_guide.pdf",
+      "expected_module": "security",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "wms_security_and_role_access_guide.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "security",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        13,
+        7,
+        11
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-26",
+        "wms_security_and_role_access_guide.pdf-12",
+        "picking_and_packing_standard_operating_procedure.pdf-29"
+      ],
+      "top_1_match": false,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.59,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q057",
+      "query": "How is role-based access applied in the Copilot?",
+      "expected_document": "wms_security_and_role_access_guide.pdf",
+      "expected_module": "security",
+      "retrieved_documents": [
+        "wms_security_and_role_access_guide.pdf",
+        "wms_security_and_role_access_guide.pdf",
+        "wms_security_and_role_access_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "security",
+        "security",
+        "security"
+      ],
+      "retrieved_pages": [
+        2,
+        5,
+        6
+      ],
+      "retrieved_chunk_ids": [
+        "wms_security_and_role_access_guide.pdf-3",
+        "wms_security_and_role_access_guide.pdf-9",
+        "wms_security_and_role_access_guide.pdf-11"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.242,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q058",
+      "query": "What are the core functions of a Warehouse Management System?",
+      "expected_document": "warehouse_management_system_overview_guide.pdf",
+      "expected_module": "wms_overview",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "wms_overview",
+        "wms_overview"
+      ],
+      "retrieved_pages": [
+        2,
+        12,
+        18
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-4",
+        "warehouse_management_system_overview_guide.pdf-25",
+        "warehouse_management_system_overview_guide.pdf-38"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.972,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q059",
+      "query": "Why is real-time reporting important in warehouse operations?",
+      "expected_document": "warehouse_management_system_overview_guide.pdf",
+      "expected_module": "wms_overview",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf",
+        "inventory_control_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "wms_overview",
+        "inventory"
+      ],
+      "retrieved_pages": [
+        8,
+        1,
+        1
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-15",
+        "warehouse_management_system_overview_guide.pdf-0",
+        "inventory_control_standard_operating_procedure.pdf-1"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 7.424,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q060",
+      "query": "How does optimized pick routing improve warehouse efficiency?",
+      "expected_document": "warehouse_management_system_overview_guide.pdf",
+      "expected_module": "wms_overview",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf",
+        "picking_and_packing_standard_operating_procedure.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "picking_packing",
+        "picking_packing"
+      ],
+      "retrieved_pages": [
+        9,
+        4,
+        3
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-17",
+        "picking_and_packing_standard_operating_procedure.pdf-8",
+        "picking_and_packing_standard_operating_procedure.pdf-5"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.392,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q061",
+      "query": "How does WMS integration with ERP or TMS help operations?",
+      "expected_document": "warehouse_management_system_overview_guide.pdf",
+      "expected_module": "wms_overview",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "wms_overview",
+        "wms_overview"
+      ],
+      "retrieved_pages": [
+        12,
+        2,
+        12
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-23",
+        "warehouse_management_system_overview_guide.pdf-4",
+        "warehouse_management_system_overview_guide.pdf-25"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 6.394,
+      "status": "pass",
+      "error": null
+    },
+    {
+      "query_id": "Q062",
+      "query": "What KPIs should warehouse managers track?",
+      "expected_document": "warehouse_management_system_overview_guide.pdf",
+      "expected_module": "wms_overview",
+      "retrieved_documents": [
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf",
+        "warehouse_management_system_overview_guide.pdf"
+      ],
+      "retrieved_modules": [
+        "wms_overview",
+        "wms_overview",
+        "wms_overview"
+      ],
+      "retrieved_pages": [
+        2,
+        12,
+        18
+      ],
+      "retrieved_chunk_ids": [
+        "warehouse_management_system_overview_guide.pdf-4",
+        "warehouse_management_system_overview_guide.pdf-25",
+        "warehouse_management_system_overview_guide.pdf-38"
+      ],
+      "top_1_match": true,
+      "top_3_match": true,
+      "module_top_3_match": true,
+      "retrieval_time_ms": 5.576,
+      "status": "pass",
+      "error": null
+    }
+  ]
+}

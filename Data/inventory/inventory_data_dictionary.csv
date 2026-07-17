@@ -1,0 +1,27 @@
+field,description
+sku,Unique stock keeping unit identifier.
+item_name,Synthetic item name.
+category,"Product category such as Mechanical, Electrical, Packaging, Safety."
+warehouse_code,Warehouse identifier.
+warehouse_name,Warehouse display name.
+zone,Warehouse zone.
+aisle,Aisle number.
+rack,Rack number.
+bin,Bin number.
+location_code,Combined storage location code.
+available_qty,Quantity available for allocation.
+reserved_qty,Quantity reserved for open orders.
+on_hand_qty,Total physical quantity: available + reserved.
+reorder_point,Threshold below which replenishment should be considered.
+min_stock,Minimum stock target.
+max_stock,Maximum stock target.
+avg_daily_demand,Synthetic average daily demand.
+lead_time_days,Supplier lead time in days.
+safety_stock,Buffer stock used in replenishment calculation.
+recommended_order_qty,Suggested replenishment quantity using simple rule logic.
+stockout_risk,"High, Medium, or Low based on available quantity and reorder point."
+supplier,Synthetic supplier name.
+status,"Available, Low Stock, Overstock, Blocked, Quality Hold, or Damaged Hold."
+temperature_class,Storage class such as Ambient or Controlled.
+handling_type,"Handling requirement such as Standard, Fragile, Heavy, Hazardous, or High Value."
+last_updated,Synthetic last update date.

@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Runtime data
+backend/storage/
+storage/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep the compact portfolio evaluation reports in backend/reports.
