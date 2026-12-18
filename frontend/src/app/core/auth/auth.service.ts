@@ -10,7 +10,7 @@ export class AuthService {
   private readonly userKey = 'warehouse_copilot_user';
   private userSignal = signal<UserProfile | null>(this.readUser());
   readonly user = this.userSignal.asReadonly();
-  readonly isAuthenticated = computed(() => !!this.token && !!this.userSignal());
+  readonly isAuthenticated = computed(() => !!this.userSignal() && !!this.token);
 
   get token() { return localStorage.getItem(this.tokenKey); }
   get role(): UserRole | null { return this.userSignal()?.role ?? null; }

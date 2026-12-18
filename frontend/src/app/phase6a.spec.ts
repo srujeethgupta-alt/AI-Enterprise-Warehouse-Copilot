@@ -18,6 +18,8 @@ describe('Phase 6A frontend foundation', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     const auth = TestBed.inject(AuthService);
     const http = TestBed.inject(HttpTestingController);
+    // Opening a protected page runs the guard before the first login.
+    expect(auth.isAuthenticated()).toBe(false);
     let completed = false;
     auth.login({ email: 'admin@example.com', password: 'Admin@123' }).subscribe(() => completed = true);
     http.expectOne('http://127.0.0.1:8001/auth/login').flush({ access_token: 'test-jwt', token_type: 'bearer' });
