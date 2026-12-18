@@ -1,0 +1,45 @@
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { InventoryService } from '../../core/services/inventory.service';
+import { InventoryComponent } from './inventory';
+
+describe('Inventory CSV export', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('downloads all matching pages with escaped values and the displayed stock status', async () => {
+    const item = { sku: 'A', item_name: 'Valve, "XL"\nBlue', warehouse_code: 'WH-01',
+      location_code: 'B1', available_qty: 0, reorder_point: 2, status: 'Available' };
+    const list = () => of([item, { ...item, sku: 'B', item_name: '=1+2' },
+      { ...item, sku: 'C', warehouse_code: 'WH-02' }]);
+    TestBed.configureTestingModule({ providers: [{ provide: InventoryService, useValue: { list } }] });
+    const fixture = TestBed.createComponent(InventoryComponent);
+    const component = fixture.componentInstance;
+    component.warehouse.set('WH-01');
+    component.pageSize.set(1);
+    fixture.detectChanges();
+
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:inventory');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('header button');
+    button.click();
+    expect(click.mock.contexts[0]).toMatchObject({ download: 'inventory.csv', href: 'blob:inventory' });
+    const csv = await createObjectURL.mock.calls[0][0].text();
+    expect(csv.replace(/^\uFEFF/, '')).toBe([
+      'Product ID,Product Name,Warehouse Location,Available Quantity,Reorder Level,Stock Status',
+      '"A","Valve, ""XL""\nBlue","WH-01 / B1","0","2","Low Stock"',
+      `"B","'=1+2","WH-01 / B1","0","2","Low Stock"`
+    ].join('\r\n'));
+    await vi.waitFor(() => expect(revokeObjectURL).toHaveBeenCalledWith('blob:inventory'));
+
+    component.search.set('no matches');
+    fixture.detectChanges();
+    expect(button.disabled).toBe(true);
+    button.click();
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+  });
+});
