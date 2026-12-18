@@ -1,9 +1,24 @@
 import csv
+import math
 import os
 from pathlib import Path
 from typing import Any
 
 from app.database import get_collection
+
+
+def _number(value: Any) -> int | float | None:
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+        return value
+    return None
+
+
+def risk_level(available: Any, reorder: Any) -> str:
+    if _number(available) is None or _number(reorder) is None or reorder <= 0:
+        return "Unknown"
+    if available * 2 <= reorder:
+        return "Critical"
+    return "At Risk" if available <= reorder else "Healthy"
 
 
 class InventoryService:
@@ -12,7 +27,11 @@ class InventoryService:
 
     @staticmethod
     def _clean(item: dict[str, Any]) -> dict[str, Any]:
-        return {key: value for key, value in item.items() if key != "_id"}
+        row = {key: value for key, value in item.items() if key != "_id"}
+        row["available_qty"] = _number(item.get("available_qty"))
+        row["reorder_point"] = _number(item.get("reorder_point"))
+        row["risk_level"] = risk_level(row["available_qty"], row["reorder_point"])
+        return row
 
     def seed_from_csv(self, csv_path: str | os.PathLike[str]) -> int:
         path = Path(csv_path)
@@ -20,6 +39,10 @@ class InventoryService:
             rows = list(csv.DictReader(handle))
         normalized_rows = []
         for row in rows:
+            try:
+                reorder = int(row.get("reorder_point"))
+            except (TypeError, ValueError):
+                reorder = None
             normalized = {
                 "sku": row.get("sku", ""),
                 "item_name": row.get("item_name", ""),
@@ -34,7 +57,7 @@ class InventoryService:
                 "available_qty": int(row.get("available_qty", 0)),
                 "reserved_qty": int(row.get("reserved_qty", 0)),
                 "on_hand_qty": int(row.get("on_hand_qty", 0)),
-                "reorder_point": int(row.get("reorder_point", 0)),
+                "reorder_point": reorder,
                 "min_stock": int(row.get("min_stock", 0)),
                 "max_stock": int(row.get("max_stock", 0)),
                 "avg_daily_demand": int(row.get("avg_daily_demand", 0)),
@@ -68,19 +91,16 @@ class InventoryService:
         return [self._clean(item) for item in self.collection.find({"sku": sku.upper()})]
 
     def get_low_stock(self, warehouse_code: str | None = None) -> list[dict[str, Any]]:
-        items = self.collection.find({})
         low_stock = [
-            item for item in items
-            if item.get("available_qty", 0) <= item.get("reorder_point", 0)
+            item for item in self.list_items(warehouse_code)
+            if item["risk_level"] in ("Critical", "At Risk")
         ]
-        if warehouse_code:
-            low_stock = [item for item in low_stock if item.get("warehouse_code") == warehouse_code]
         risk_order = {"high": 0, "medium": 1, "low": 2}
         low_stock.sort(key=lambda item: (
             risk_order.get(str(item.get("stockout_risk", "")).lower(), 3),
             item.get("available_qty", 0),
         ))
-        return [self._clean(item) for item in low_stock]
+        return low_stock
 
     def get_location_items(self, location_code: str) -> list[dict[str, Any]]:
         items = self.collection.find({})
@@ -90,7 +110,7 @@ class InventoryService:
         items = self.list_items(warehouse_code)
         suggestions = []
         for item in items:
-            if item.get("available_qty", 0) <= item.get("reorder_point", 0):
+            if item["risk_level"] in ("Critical", "At Risk"):
                 recommended = max(0, item.get("avg_daily_demand", 0) * item.get("lead_time_days", 0) + item.get("safety_stock", 0) - item.get("available_qty", 0))
                 suggestions.append({
                     **item,

@@ -2,10 +2,27 @@ import { TestBed } from '@angular/core/testing';
 import { ChatService } from '../../core/services/chat.service';
 import { ChatComponent } from './chat';
 
-describe('Conversation download', () => {
+describe('Copilot Chat', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it('submits a typed risk question once without reloading the page', () => {
+    const streamChat = vi.fn();
+    TestBed.configureTestingModule({ providers: [{ provide: ChatService, useValue: { streamChat } }] });
+    const fixture = TestBed.createComponent(ChatComponent);
+    fixture.detectChanges();
+    const question = 'Which warehouse has the most at-risk products?';
+    const input = fixture.nativeElement.querySelector('textarea');
+    input.value = question;
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const submit = new Event('submit', { bubbles: true, cancelable: true });
+    fixture.nativeElement.querySelector('form').dispatchEvent(submit);
+    expect(submit.defaultPrevented).toBe(true);
+    expect(streamChat).toHaveBeenCalledOnce();
+    expect(streamChat.mock.calls[0][0].question).toBe(question);
   });
 
   it('exports the current chat with sources and visible data only after streaming finishes', async () => {

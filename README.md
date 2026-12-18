@@ -11,6 +11,8 @@ A full-stack AI copilot for warehouse operations. It answers SOP questions with 
 - Switch between light and dark mode on the sign-in screen or toolbar. The browser remembers your choice.
 - In Copilot Chat, **Download chat** saves the current conversation as a text file with visible table rows, retrieved documents and page citations. Wait for the response to finish before downloading.
 - Inventory Lookup charts show record counts by stock status and available units by warehouse for all matching rows, including those on other pages.
+- Intelligent Inventory Risk Monitor: Automatically classifies inventory into Critical, At Risk, and Healthy categories, providing real-time stock risk visibility, prioritized replenishment insights, and risk-based inventory filtering.
+  Risk is recalculated when inventory is fetched. Missing or invalid thresholds show as **Unknown** and are excluded from the three dashboard counts.
 - In Inventory Lookup, **Download CSV** exports all matching rows across every page. **Clear filters** resets the search and all filters, returns to the first page, and keeps your page size.
 - FastAPI backend with MongoDB structured storage
 - ChromaDB vector database and PDF ingestion

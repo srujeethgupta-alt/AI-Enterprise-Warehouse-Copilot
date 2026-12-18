@@ -3,12 +3,12 @@ from __future__ import annotations
 import re
 import json
 from uuid import uuid4
+from collections import Counter
 from collections.abc import Iterator
 
 from app.config import settings
 from app.database import get_collection
 from app.inventory.service import InventoryService
-from app.rag.router import RAGRouter
 
 
 class ChatService:
@@ -42,6 +42,18 @@ class ChatService:
         self.inventory = InventoryService()
         self.messages = get_collection("chat_messages")
 
+    @staticmethod
+    def _risk_filter(text: str) -> str | None:
+        if re.search(r"\b(immediate|urgent) (replenishment|reordering|restocking)\b", text):
+            return "Critical"
+        if re.search(r"\b(stock|inventory|products?|items?|skus?|warehouses?|risk level)\b", text):
+            if re.search(r"\bat[ -]risk\b", text):
+                return "At Risk"
+            for level in ("Critical", "Healthy", "Unknown"):
+                if re.search(rf"\b{level.lower()}\b", text):
+                    return level
+        return None
+
     def classify(self, question: str) -> str:
         text = question.lower()
         has_low = any(term in text for term in self.LOW_STOCK_TERMS)
@@ -61,6 +73,8 @@ class ChatService:
 
         if has_data_intent and has_process:
             return "hybrid"
+        if not has_process and not is_definition and self._risk_filter(text):
+            return "replenishment" if has_replenishment else "inventory_lookup"
         if self.SKU_PATTERN.search(question):
             return "inventory_lookup"
         if has_low:
@@ -80,17 +94,30 @@ class ChatService:
     def _inventory_data(self, route: str, question: str, limit: int) -> list[dict]:
         warehouse = self._warehouse(question)
         sku_match = self.SKU_PATTERN.search(question)
+        text = question.lower()
+        level = self._risk_filter(text)
         if sku_match:
             rows = self.inventory.find_by_sku(sku_match.group(0))
+        elif level:
+            rows = self.inventory.list_items(warehouse)
         elif route == "low_stock":
             rows = self.inventory.get_low_stock(warehouse)
         elif route in {"replenishment", "hybrid"}:
             rows = [row for row in self.inventory.get_replenishment_suggestions(warehouse) if row.get("recommended_order_qty", 0) > 0]
         else:
             rows = self.inventory.list_items(warehouse)
+        if level and not sku_match:
+            rows = [row for row in rows if row["risk_level"] == level]
+            if "warehouse" in text and re.search(r"\b(most|highest|largest)\b", text):
+                counts = Counter(row["warehouse_code"] for row in rows if row.get("warehouse_code"))
+                highest = max(counts.values(), default=0)
+                return [{"warehouse_code": code, "risk_level": level, "product_count": highest}
+                        for code in sorted(counts) if counts[code] == highest]
+            if level in ("Critical", "At Risk"):
+                rows.sort(key=lambda row: row["available_qty"] / row["reorder_point"])
         fields = (
-            "sku", "item_name", "warehouse_code", "warehouse_name", "location_code",
-            "available_qty", "reserved_qty", "on_hand_qty", "reorder_point", "stockout_risk",
+            "sku", "item_name", "warehouse_code", "risk_level", "location_code", "warehouse_name",
+            "available_qty", "reorder_point", "reserved_qty", "on_hand_qty", "stockout_risk",
             "recommended_order_qty", "status",
         )
         return [{field: row.get(field) for field in fields} for row in rows[:limit]]
@@ -98,15 +125,28 @@ class ChatService:
     def _inventory_answer(self, route: str, data: list[dict]) -> str:
         if not data:
             return "No matching records were found in the structured inventory data."
+        if "product_count" in data[0]:
+            codes = ", ".join(row["warehouse_code"] for row in data)
+            count, level = data[0]["product_count"], data[0]["risk_level"]
+            if len(data) > 1:
+                return f"{codes} are tied for the most {level} products with {count} each."
+            return f"{codes} has the most {level} products ({count})."
         labels = {"inventory_lookup": "inventory", "low_stock": "low-stock", "replenishment": "replenishment"}
-        lines = [f"Based on structured inventory data, I found {len(data)} {labels.get(route, route)} record(s):"]
+        lines = [f"Showing {len(data)} matching {labels.get(route, route)} record(s)."]
         for row in data:
             lines.append(
                 f"- {row['sku']} — {row['item_name']}; {row['warehouse_code']} / {row['location_code']}; "
                 f"available {row['available_qty']}, reorder point {row['reorder_point']}, "
-                f"recommended order {row['recommended_order_qty']}, risk {row['stockout_risk']}."
+                f"inventory risk {row['risk_level']}, recommended order {row['recommended_order_qty']}, "
+                f"stockout risk {row['stockout_risk']}."
             )
         return "\n".join(lines)
+
+    @staticmethod
+    def _rag_router():
+        # Structured inventory questions need neither retrieval nor generation.
+        from app.rag.router import RAGRouter
+        return RAGRouter()
 
     def query(
         self,
@@ -120,7 +160,7 @@ class ChatService:
         top_k = settings.default_top_k if top_k is None else min(max(1, top_k), settings.max_top_k)
         limit = min(max(1, limit), 50)
         if route == "document_rag":
-            rag = RAGRouter().query(question, top_k=top_k)
+            rag = self._rag_router().query(question, top_k=top_k)
             result = {**rag, "route_used": route, "data": [], "chat_id": actual_chat_id}
             self._save(actual_chat_id, question, result)
             return result
@@ -134,7 +174,7 @@ class ChatService:
             self._save(actual_chat_id, question, result)
             return result
 
-        rag = RAGRouter().query(question, top_k=top_k)
+        rag = self._rag_router().query(question, top_k=top_k)
         result = {
             "answer": self._inventory_answer("replenishment", data) + "\n\nSOP context:\n" + str(rag["answer"]),
             "route_used": route, "data": data, "citations": rag["citations"],
@@ -194,7 +234,7 @@ class ChatService:
                 data = self._inventory_data(route, question, limit) if route == "hybrid" else []
                 if data:
                     yield self._sse("data", {"data": data, "count": len(data)})
-                rag_router = RAGRouter()
+                rag_router = self._rag_router()
                 retrieved = rag_router.retrieve(question, top_k=top_k)
                 documents = sorted({
                     item.get("metadata", {}).get("filename", "")

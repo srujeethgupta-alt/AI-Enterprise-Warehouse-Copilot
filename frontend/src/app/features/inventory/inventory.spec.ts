@@ -9,6 +9,32 @@ describe('Inventory Lookup', () => {
     vi.unstubAllGlobals();
   });
 
+  it('renders the server risk badges and filters independently of the original stockout risk', () => {
+    const levels = ['Critical', 'At Risk', 'Healthy', 'Unknown'];
+    const list = () => of(levels.map((risk_level, i) => ({
+      sku: 'SKU-' + i, risk_level, stockout_risk: 'High', available_qty: i, reorder_point: i === 3 ? null : 1
+    })));
+    TestBed.configureTestingModule({ providers: [{ provide: InventoryService, useValue: { list } }] });
+    const fixture = TestBed.createComponent(InventoryComponent);
+    const component = fixture.componentInstance;
+    fixture.detectChanges();
+    const badges = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.inventory-risk'));
+    expect(badges.map(b => b.textContent)).toEqual(levels);
+    expect(badges.map(b => b.classList.contains(b.textContent!.toLowerCase().replace(' ', '-'))))
+      .toEqual([true, true, true, true]);
+    for (const level of levels) {
+      component.page.set(1);
+      component.setFilter(component.level, level);
+      fixture.detectChanges();
+      expect(component.page()).toBe(0);
+      expect(component.filtered().map(row => row.risk_level)).toEqual([level]);
+      expect(fixture.nativeElement.querySelector('.inventory-risk').textContent).toBe(level);
+    }
+    fixture.nativeElement.querySelector('header button[mat-stroked-button]').click();
+    expect(component.level()).toBe('');
+    expect(component.filtered()).toHaveLength(4);
+  });
+
   it('charts matching records across pages and handles zero units and empty results', () => {
     const item = { sku: 'A', item_name: 'Valve', warehouse_code: 'WH-01', available_qty: 6, reorder_point: 2 };
     const list = () => of([item, { ...item, sku: 'B', available_qty: 1 },
@@ -62,14 +88,16 @@ describe('Inventory Lookup', () => {
   });
 
   it('downloads all matching pages with escaped values and the displayed stock status', async () => {
-    const item = { sku: 'A', item_name: 'Valve, "XL"\nBlue', warehouse_code: 'WH-01',
+    const item = { sku: 'A', item_name: 'Valve, "XL"\nBlue', warehouse_code: 'WH-01', risk_level: 'Critical',
       location_code: 'B1', available_qty: 0, reorder_point: 2, status: 'Available' };
     const list = () => of([item, { ...item, sku: 'B', item_name: '=1+2' },
-      { ...item, sku: 'C', warehouse_code: 'WH-02' }]);
+      { ...item, sku: 'C', warehouse_code: 'WH-02' },
+      { ...item, sku: 'D', risk_level: 'Healthy', available_qty: 5 }]);
     TestBed.configureTestingModule({ providers: [{ provide: InventoryService, useValue: { list } }] });
     const fixture = TestBed.createComponent(InventoryComponent);
     const component = fixture.componentInstance;
     component.warehouse.set('WH-01');
+    component.level.set('Critical');
     component.pageSize.set(1);
     fixture.detectChanges();
 
