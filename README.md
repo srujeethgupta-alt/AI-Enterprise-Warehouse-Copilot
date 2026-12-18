@@ -8,7 +8,7 @@ A full-stack AI copilot for warehouse operations. It answers SOP questions with 
 
 - JWT authentication and role-based access control
 - Angular and Angular Material operations console
-- In Inventory Lookup, select **Download CSV** to export all rows matching the current search and filters across every page.
+- In Inventory Lookup, **Download CSV** exports all matching rows across every page. **Clear filters** resets the search and all filters, returns to the first page, and keeps your page size.
 - FastAPI backend with MongoDB structured storage
 - ChromaDB vector database and PDF ingestion
 - Gemini embeddings and grounded RAG answers with page citations

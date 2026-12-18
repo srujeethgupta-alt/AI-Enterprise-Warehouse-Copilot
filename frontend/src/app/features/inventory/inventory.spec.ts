@@ -3,10 +3,39 @@ import { of } from 'rxjs';
 import { InventoryService } from '../../core/services/inventory.service';
 import { InventoryComponent } from './inventory';
 
-describe('Inventory CSV export', () => {
+describe('Inventory Lookup', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it('clears all filters, returns to the first page and keeps the selected page size', () => {
+    const item = { sku: 'A', item_name: 'Valve', warehouse_code: 'WH-01',
+      available_qty: 0, reorder_point: 2, stockout_risk: 'High' };
+    const list = vi.fn(() => of([item, { ...item, sku: 'B' },
+      { ...item, sku: 'C', warehouse_code: 'WH-02' }]));
+    TestBed.configureTestingModule({ providers: [{ provide: InventoryService, useValue: { list } }] });
+    const fixture = TestBed.createComponent(InventoryComponent);
+    const component = fixture.componentInstance;
+    fixture.detectChanges();
+    const clear: HTMLButtonElement = fixture.nativeElement.querySelector('header button[mat-stroked-button]');
+    expect(clear.disabled).toBe(true);
+
+    component.search.set('Valve');
+    component.warehouse.set('WH-01');
+    component.status.set('Low Stock');
+    component.risk.set('high');
+    component.pageSize.set(1);
+    component.page.set(1);
+    fixture.detectChanges();
+    expect(component.paged()[0].sku).toBe('B');
+    clear.click();
+    fixture.detectChanges();
+
+    expect(clear.disabled).toBe(true);
+    expect(component.filtered()).toHaveLength(3);
+    expect(component.paged().map(row => row.sku)).toEqual(['A']);
+    expect(list).toHaveBeenCalledTimes(1);
   });
 
   it('downloads all matching pages with escaped values and the displayed stock status', async () => {
@@ -25,7 +54,7 @@ describe('Inventory CSV export', () => {
     const revokeObjectURL = vi.fn();
     vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL }));
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-    const button: HTMLButtonElement = fixture.nativeElement.querySelector('header button');
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('header button[mat-flat-button]');
     button.click();
     expect(click.mock.contexts[0]).toMatchObject({ download: 'inventory.csv', href: 'blob:inventory' });
     const csv = await createObjectURL.mock.calls[0][0].text();
@@ -41,5 +70,9 @@ describe('Inventory CSV export', () => {
     expect(button.disabled).toBe(true);
     button.click();
     expect(createObjectURL).toHaveBeenCalledTimes(1);
+    fixture.nativeElement.querySelector('header button[mat-stroked-button]').click();
+    fixture.detectChanges();
+    expect(button.disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('table')).toBeTruthy();
   });
 });
