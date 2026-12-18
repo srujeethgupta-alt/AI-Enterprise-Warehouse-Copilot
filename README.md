@@ -8,6 +8,9 @@ A full-stack AI copilot for warehouse operations. It answers SOP questions with 
 
 - JWT authentication and role-based access control
 - Angular and Angular Material operations console
+- Switch between light and dark mode on the sign-in screen or toolbar. The browser remembers your choice.
+- In Copilot Chat, **Download chat** saves the current conversation as a text file with visible table rows, retrieved documents and page citations. Wait for the response to finish before downloading.
+- Inventory Lookup charts show record counts by stock status and available units by warehouse for all matching rows, including those on other pages.
 - In Inventory Lookup, **Download CSV** exports all matching rows across every page. **Clear filters** resets the search and all filters, returns to the first page, and keeps your page size.
 - FastAPI backend with MongoDB structured storage
 - ChromaDB vector database and PDF ingestion

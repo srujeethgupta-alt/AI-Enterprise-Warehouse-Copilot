@@ -9,6 +9,29 @@ describe('Inventory Lookup', () => {
     vi.unstubAllGlobals();
   });
 
+  it('charts matching records across pages and handles zero units and empty results', () => {
+    const item = { sku: 'A', item_name: 'Valve', warehouse_code: 'WH-01', available_qty: 6, reorder_point: 2 };
+    const list = () => of([item, { ...item, sku: 'B', available_qty: 1 },
+      { ...item, sku: 'C', warehouse_code: 'WH-02', available_qty: 0, status: 'Blocked' }]);
+    TestBed.configureTestingModule({ providers: [{ provide: InventoryService, useValue: { list } }] });
+    const fixture = TestBed.createComponent(InventoryComponent);
+    const component = fixture.componentInstance;
+    component.pageSize.set(1);
+    fixture.detectChanges();
+    expect(component.charts().warehouses).toEqual([
+      { code: 'WH-01', units: 7, width: 100 }, { code: 'WH-02', units: 0, width: 0 }
+    ]);
+    expect(component.charts().statuses.map(s => s.count)).toEqual([1, 1, 0, 1, 0]);
+    component.setFilter(component.warehouse, 'WH-02');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.ring strong').textContent).toBe('1');
+    expect(component.charts().warehouses).toEqual([{ code: 'WH-02', units: 0, width: 0 }]);
+    expect(component.charts().statuses.find(s => s.label === 'Blocked')?.count).toBe(1);
+    component.setFilter(component.search, 'no match');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.charts')).toBeNull();
+  });
+
   it('clears all filters, returns to the first page and keeps the selected page size', () => {
     const item = { sku: 'A', item_name: 'Valve', warehouse_code: 'WH-01',
       available_qty: 0, reorder_point: 2, stockout_risk: 'High' };
